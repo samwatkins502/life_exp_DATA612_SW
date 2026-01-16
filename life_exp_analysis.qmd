@@ -3,3 +3,14 @@ title: "Examine Life Expectancy"
 author: "Sam Watkins"
 format: html
 ---
+
+```{r}
+library(tidyverse)
+gapminder::gapminder_unfiltered  |> 
+  group_by(year) |>
+  filter(lifeExp == max(lifeExp)) |>
+  ungroup() |>
+  select(year, country, lifeExp) |>
+  arrange(year) ->
+  sumdat
+```
